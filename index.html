@@ -6,7 +6,7 @@
 <title>Imaginary Insurance · Performance &amp; Insights</title>
 <meta name="description" content="GA4 + Google Search Console dashboard with automatic insights, ₹ impact and role-based views. Prepared by Joy Rahul.">
 
-<!-- Link preview on WhatsApp / LinkedIn. Replace YOUR-USERNAME and REPO-NAME with yours. -->
+<!-- Link preview on WhatsApp / LinkedIn -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Imaginary Insurance · Performance & Insights">
 <meta property="og:description" content="Live web performance dashboard: insights, decisions in ₹, MD / Sales / Marketing views. Prepared by Joy Rahul.">
@@ -36,9 +36,10 @@
   var url = APP_URL + (location.search || '');
   document.getElementById('direct').href = url;
 
-  // In-app browsers that block embedded pages (some WhatsApp / Instagram versions) go straight to the dashboard
-  var inApp = /FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent);
-  if (inApp) location.replace(url);
+  // Phones and in-app browsers (WhatsApp, Instagram, Facebook) block Google sign-in cookies inside embedded pages,
+  // so they go straight to the dashboard. Laptops keep the github.io address with the dashboard inside.
+  var phone = /Android|iPhone|iPad|iPod|Mobile|WhatsApp|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  if (phone) location.replace(url);
   else document.getElementById('app').src = url;
 </script>
 </body>
